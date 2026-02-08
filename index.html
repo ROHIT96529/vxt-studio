@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VXT STUDIO | Om Prakash Patel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        :root {
+            --primary: #a855f7; /* Electric Purple */
+            --secondary: #e2e8f0; /* Silver */
+            --bg: #030303;
+            --card: #0d0d0d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: white; line-height: 1.6; }
+        
+        /* Larger Professional Nav */
+        nav {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(3, 3, 3, 0.9);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+            backdrop-filter: blur(15px);
+        }
+        .logo { display: flex; align-items: center; gap: 15px; font-family: 'Bebas Neue'; font-size: 2.2rem; color: var(--primary); }
+        .logo img { width: 55px; height: 55px; border-radius: 12px; border: 2px solid var(--primary); padding: 2px; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--secondary); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+        /* Hero */
+        #home {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1e102e 0%, #030303 100%);
+        }
+        .hero-img { width: 200px; height: 200px; border-radius: 50%; border: 4px solid var(--primary); margin-bottom: 25px; box-shadow: 0 0 40px rgba(168, 85, 247, 0.3); }
+        h1 { font-family: 'Bebas Neue'; font-size: 6.5rem; letter-spacing: 2px; line-height: 0.9; }
+        .glow { color: var(--primary); text-shadow: 0 0 20px rgba(168, 85, 247, 0.5); }
+
+        /* About Section */
+        section { padding: 100px 10%; }
+        .about-box { background: var(--card); border: 1px solid #1a1a1a; padding: 60px; border-radius: 30px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; }
+        .section-title { font-family: 'Bebas Neue'; font-size: 4rem; margin-bottom: 30px; }
+        .highlight { color: var(--primary); font-weight: 700; }
+
+        /* Skills */
+        .skill-item { margin-bottom: 20px; }
+        .skill-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: bold; font-size: 0.8rem; color: var(--secondary); }
+        .bar-outer { width: 100%; height: 8px; background: #1a1a1a; border-radius: 10px; overflow: hidden; }
+        .bar-inner { height: 100%; background: linear-gradient(90deg, #7c3aed, var(--primary)); border-radius: 10px; }
+
+        /* Services */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .service-item { background: var(--card); padding: 40px; border-radius: 20px; border: 1px solid #1a1a1a; transition: 0.4s; }
+        .service-item:hover { border-color: var(--primary); transform: translateY(-10px); background: #11091a; }
+        .service-item i { font-size: 3rem; color: var(--primary); margin-bottom: 20px; }
+
+        /* Works Grid - Updated for 8 Images */
+        .works-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .works-grid img { width: 100%; border-radius: 15px; border: 1px solid #1a1a1a; transition: 0.5s; cursor: pointer; }
+        .works-grid img:hover { transform: scale(1.03); border-color: var(--primary); box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2); }
+
+        /* Contact Box */
+        .contact-card { text-align: center; background: linear-gradient(145deg, #0d0d0d, #050505); padding: 80px; border-radius: 40px; border: 1px solid #1a1a1a; }
+        .social-icons { display: flex; justify-content: center; gap: 30px; margin-top: 40px; }
+        .social-icons a { font-size: 3rem; color: white; transition: 0.3s; }
+        .social-icons a:hover { color: var(--primary); transform: scale(1.2); }
+
+        @media (max-width: 900px) {
+            .about-box { grid-template-columns: 1fr; padding: 30px; }
+            h1 { font-size: 4rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="logo.png" alt="VXT">
+            VXT STUDIO
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#works">My Works</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home">
+        <img src="logo.png" alt="Om Prakash Patel" class="hero-img" data-aos="zoom-in">
+        <h1 data-aos="fade-up">OM PRAKASH <span class="glow">PATEL</span></h1>
+        <p data-aos="fade-up" data-aos-delay="200" style="letter-spacing: 5px; color: var(--secondary); font-weight: 300;">VXT STUDIO &bull; ELITE DESIGN & VIDEO EDITING</p>
+    </section>
+
+    <section id="about">
+        <div class="about-box" data-aos="fade-up">
+            <div>
+                <h2 class="section-title">THE <span class="glow">CREATIVE</span></h2>
+                <p style="font-size: 1.1rem; color: #ccc; margin-bottom: 20px;">
+                    I am <span class="highlight">Om Prakash Patel</span>, an 18-year-old creative professional hailing from <span class="highlight">Odisha</span>. 
+                    For the past <span class="highlight">2 years</span>, I have been operating under <strong>VXT STUDIO</strong>, delivering high-tier visual assets for paid clients across the globe.
+                </p>
+                <p style="font-size: 1.1rem; color: #ccc;">
+                    My expertise lies in transforming standard gaming content into professional, high-engagement masterpieces. Every project I touch is backed by 2024-2025 industry standards.
+                </p>
+            </div>
+            <div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Adobe Photoshop</span><span>98%</span></div>
+                    <div class="bar-outer"><div class="bar-inner" style="width: 98%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Video Editing (Professional)</span><span>92%</span></div>
+                    <div class="bar-outer"><div class="bar-inner" style="width: 92%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Ibis Paint X</span><span>95%</span></div>
+                    <div class="bar-outer"><div class="bar-inner" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Poster Design</span><span>90%</span></div>
+                    <div class="bar-outer"><div class="bar-inner" style="width: 90%;"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title" style="text-align: center;" data-aos="fade-up">MY <span class="glow">EXPERTISE</span></h2>
+        <div class="services-grid">
+            <div class="service-item" data-aos="fade-up">
+                <i class="fas fa-video"></i>
+                <h3>Video Editing</h3>
+                <p>Advanced montage and cinematic editing with professional transitions and color grading.</p>
+            </div>
+            <div class="service-item" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-image"></i>
+                <h3>Thumbnails</h3>
+                <p>High-quality, eye-catching thumbnails designed to boost your channel's CTR significantly.</p>
+            </div>
+            <div class="service-item" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-file-powerpoint"></i>
+                <h3>Posters</h3>
+                <p>Premium esport posters and social media banners for a unified brand identity.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="works">
+        <h2 class="section-title" data-aos="fade-up">MY <span class="glow">WORKS</span></h2>
+        <div class="works-grid">
+            <img src="thumb1.jpg" alt="Work 1" data-aos="zoom-in">
+            <img src="thumb2.jpg" alt="Work 2" data-aos="zoom-in" data-aos-delay="50">
+            <img src="thumb3.jpg" alt="Work 3" data-aos="zoom-in" data-aos-delay="100">
+            <img src="thumb4.jpg" alt="Work 4" data-aos="zoom-in" data-aos-delay="150">
+            <img src="thumb5.jpg" alt="Work 5" data-aos="zoom-in" data-aos-delay="200">
+            <img src="thumb6.jpg" alt="Work 6" data-aos="zoom-in" data-aos-delay="250">
+            <img src="thumb7.jpg" alt="Work 7" data-aos="zoom-in" data-aos-delay="300">
+            <img src="thumb8.jpg" alt="Work 8" data-aos="zoom-in" data-aos-delay="350">
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-card" data-aos="zoom-in">
+            <h2 class="section-title">START A <span class="glow">PROJECT</span></h2>
+            <p style="color: #888;">Available for new collaborations and paid commissions in 2025.</p>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/vxtedit/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@vxtgamer1" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://wa.me/9124148268" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:omk21459@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; color: #444; border-top: 1px solid #111;">
+        &copy; 2025 VXT STUDIO | OM PRAKASH PATEL | BUILT FOR THE BEST
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ duration: 1000, once: true });</script>
+</body>
+</html>
